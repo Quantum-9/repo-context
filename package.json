@@ -1,0 +1,30 @@
+{
+  "name": "repo-context",
+  "version": "0.1.0",
+  "description": "Pick the right files and symbols from a codebase for a coding agent, within a token budget.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Quantum-9",
+  "bin": {
+    "repo-context": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "eval": "node scripts/fetch-eval-repos.mjs && node dist/cli.js eval eval/cases.json --repos eval/repos"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
