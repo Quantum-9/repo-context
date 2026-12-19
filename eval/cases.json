@@ -1,0 +1,56 @@
+{
+  "note": "Gold files were labelled by hand from each repo's source before the ranker was written. click and ky were used to set the weights; starlette and express are held out and only scored.",
+  "repos": {
+    "click":     { "url": "https://github.com/pallets/click",      "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d", "split": "tune" },
+    "ky":        { "url": "https://github.com/sindresorhus/ky",    "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a", "split": "tune" },
+    "starlette": { "url": "https://github.com/encode/starlette",   "commit": "a82d6354056b4a4e6454d95868677077b7fbb60d", "split": "test" },
+    "express":   { "url": "https://github.com/expressjs/express",  "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6", "split": "test" }
+  },
+  "cases": [
+    { "repo": "click", "query": "Add an option to mask the typed value when prompting for a password", "gold": ["src/click/termui.py"] },
+    { "repo": "click", "query": "Shell completion returns the wrong suggestions in zsh", "gold": ["src/click/shell_completion.py"] },
+    { "repo": "click", "query": "The test runner does not capture stderr separately when invoking a command", "gold": ["src/click/testing.py"] },
+    { "repo": "click", "query": "Change how help text is wrapped and indented in the usage output", "gold": ["src/click/formatting.py", "src/click/_textwrap.py"] },
+    { "repo": "click", "query": "Add a parameter type that validates a date range", "gold": ["src/click/types.py"] },
+    { "repo": "click", "query": "The progress bar shows the wrong ETA", "gold": ["src/click/_termui_impl.py", "src/click/termui.py"] },
+    { "repo": "click", "query": "The group decorator should accept a custom command class", "gold": ["src/click/decorators.py"] },
+    { "repo": "click", "query": "Improve the message formatting of BadParameter errors", "gold": ["src/click/exceptions.py"] },
+    { "repo": "click", "query": "Unicode output is garbled in the Windows console", "gold": ["src/click/_winconsole.py", "src/click/_compat.py"] },
+    { "repo": "click", "query": "get_current_context fails when called outside a command", "gold": ["src/click/globals.py"] },
+
+    { "repo": "ky", "query": "Retry delay should respect the Retry-After header", "gold": ["source/core/retry-timing.ts", "source/core/Ky.ts"] },
+    { "repo": "ky", "query": "A request that times out does not throw a TimeoutError", "gold": ["source/utils/timeout.ts", "source/errors/TimeoutError.ts"] },
+    { "repo": "ky", "query": "Deep merging headers when extending an instance drops values", "gold": ["source/utils/merge.ts"] },
+    { "repo": "ky", "query": "Add a new hook that runs before an error is thrown", "gold": ["source/types/hooks.ts", "source/core/Ky.ts"] },
+    { "repo": "ky", "query": "HTTPError should include the response body in its message", "gold": ["source/errors/HTTPError.ts"] },
+    { "repo": "ky", "query": "Detect network errors like connection resets consistently across runtimes", "gold": ["source/utils/is-network-error.ts", "source/errors/NetworkError.ts"] },
+    { "repo": "ky", "query": "Reject responses whose body exceeds a maximum size", "gold": ["source/errors/ResponseSizeError.ts", "source/utils/body.ts"] },
+    { "repo": "ky", "query": "Validate the JSON response against a standard schema", "gold": ["source/errors/SchemaValidationError.ts", "source/types/standard-schema.ts"] },
+    { "repo": "ky", "query": "Normalize request method names to uppercase", "gold": ["source/utils/normalize.ts"] },
+    { "repo": "ky", "query": "The searchParams option should accept a URLSearchParams instance", "gold": ["source/types/options.ts", "source/core/Ky.ts"] },
+
+    { "repo": "starlette", "query": "Serve static files and return 304 when the file has not changed", "gold": ["starlette/staticfiles.py"] },
+    { "repo": "starlette", "query": "Multipart form uploads should reject files over a size limit", "gold": ["starlette/formparsers.py"] },
+    { "repo": "starlette", "query": "CORS with a wildcard origin and credentials", "gold": ["starlette/middleware/cors.py"] },
+    { "repo": "starlette", "query": "Compress responses with gzip when the client accepts it", "gold": ["starlette/middleware/gzip.py"] },
+    { "repo": "starlette", "query": "Signed cookie sessions expire too early", "gold": ["starlette/middleware/sessions.py"] },
+    { "repo": "starlette", "query": "Path parameters with a custom converter type", "gold": ["starlette/convertors.py", "starlette/routing.py"] },
+    { "repo": "starlette", "query": "Reject requests whose Host header is not in an allowed list", "gold": ["starlette/middleware/trustedhost.py"] },
+    { "repo": "starlette", "query": "Run a task after the response has been sent", "gold": ["starlette/background.py"] },
+    { "repo": "starlette", "query": "Read configuration from environment variables and a .env file", "gold": ["starlette/config.py"] },
+    { "repo": "starlette", "query": "The WebSocket close code is not sent to the client", "gold": ["starlette/websockets.py"] },
+    { "repo": "starlette", "query": "Lifespan startup and shutdown handlers in the router", "gold": ["starlette/routing.py"] },
+    { "repo": "starlette", "query": "Stream a response from an async generator", "gold": ["starlette/responses.py"] },
+
+    { "repo": "express", "query": "res.cookie should support signed cookies", "gold": ["lib/response.js"] },
+    { "repo": "express", "query": "req.ip should respect the trust proxy setting", "gold": ["lib/request.js", "lib/utils.js"] },
+    { "repo": "express", "query": "Render a view with a custom template engine", "gold": ["lib/view.js", "lib/application.js"] },
+    { "repo": "express", "query": "app.listen should return the http server", "gold": ["lib/application.js"] },
+    { "repo": "express", "query": "res.sendFile does not set the right Content-Type", "gold": ["lib/response.js"] },
+    { "repo": "express", "query": "Choose the response format from the Accept header with res.format", "gold": ["lib/response.js"] },
+    { "repo": "express", "query": "Allow a custom ETag generation function in the settings", "gold": ["lib/utils.js", "lib/application.js"] },
+    { "repo": "express", "query": "Export the static middleware from the main module", "gold": ["lib/express.js"] },
+    { "repo": "express", "query": "The query parser setting should support the extended mode", "gold": ["lib/utils.js", "lib/application.js"] },
+    { "repo": "express", "query": "req.fresh should check ETag and Last-Modified", "gold": ["lib/request.js"] }
+  ]
+}
