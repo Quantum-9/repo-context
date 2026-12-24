@@ -26,11 +26,14 @@ export interface PackOptions {
   fullShare?: number; // share of the budget for full files and excerpts (the rest is outline)
   maxOutlineSymbols?: number;
   maxFiles?: number;
+  /** Token counter for the target model; defaults to a character-based estimate. */
+  countTokens?: (text: string) => number;
 }
 
 const FENCE: Record<string, string> = { typescript: "ts", javascript: "js", python: "python", go: "go", rust: "rust" };
 
-function excerpt(index: Index, path: string, query: string, maxTokens: number): string {
+function excerpt(index: Index, path: string, query: string, maxTokens: number,
+                 count: (text: string) => number = estimateTokens): string {
   const file = index.files.get(path)!;
   const lines = file.text.split("\n");
   const terms = new Set(tokenize(query));
@@ -43,7 +46,7 @@ function excerpt(index: Index, path: string, query: string, maxTokens: number): 
   for (const { i } of scored) {
     for (let j = Math.max(0, i - 6); j <= Math.min(lines.length - 1, i + 10); j++) {
       if (keep.has(j)) continue;
-      const cost = estimateTokens(lines[j] ?? "") + 1;
+      const cost = count(lines[j] ?? "") + 1;
       if (tokens + cost > maxTokens) break;
       keep.add(j);
       tokens += cost;
@@ -72,7 +75,8 @@ export function pack(index: Index, query: string, ranked: Ranked[], opts: PackOp
   const fullBudget = Math.floor(budget * (opts.fullShare ?? 0.7));
   const maxOutline = opts.maxOutlineSymbols ?? 20;
   const files: PackedFile[] = [];
-  let used = estimateTokens(`# Context for: ${query}\n`) + 20;
+  const count = opts.countTokens ?? estimateTokens;
+  let used = count(`# Context for: ${query}\n`) + 20;
 
   let i = 0;
   for (; i < ranked.length && files.length < (opts.maxFiles ?? 60); i++) {
@@ -80,14 +84,24 @@ export function pack(index: Index, query: string, ranked: Ranked[], opts: PackOp
     const file = index.files.get(r.path)!;
     const room = fullBudget - used;
     if (room < 200) break;
-    const full = estimateTokens(file.text) + 20;
+    const full = count(file.text) + 20;
     if (full <= room && full <= fullBudget * 0.6) {
       files.push({ path: r.path, mode: "full", tokens: full, score: r.score, why: r.why, content: file.text });
       used += full;
     } else {
-      const text = excerpt(index, r.path, query, Math.min(room - 20, Math.max(400, fullBudget * 0.35)));
-      if (!text.trim()) continue;
-      const t = estimateTokens(text) + 20;
+      const text = excerpt(index, r.path, query, Math.min(room - 20, Math.max(400, fullBudget * 0.35)), count);
+      if (!text.trim()) {
+        // Ranked high (often through the import graph) but no line matches the task words:
+        // keep it as an outline rather than dropping it.
+        const sig = outline(index, r.path, maxOutline);
+        const t = count(r.path + sig) + 4;
+        if (used + t <= budget) {
+          files.push({ path: r.path, mode: "outline", tokens: t, score: r.score, why: r.why, content: sig });
+          used += t;
+        }
+        continue;
+      }
+      const t = count(text) + 20;
       files.push({ path: r.path, mode: "excerpt", tokens: t, score: r.score, why: r.why, content: text });
       used += t;
     }
@@ -95,7 +109,7 @@ export function pack(index: Index, query: string, ranked: Ranked[], opts: PackOp
   for (; i < ranked.length && files.length < (opts.maxFiles ?? 60); i++) {
     const r = ranked[i]!;
     const text = outline(index, r.path, maxOutline);
-    const t = estimateTokens(r.path + text) + 4;
+    const t = count(r.path + text) + 4;
     if (used + t > budget) continue;
     files.push({ path: r.path, mode: "outline", tokens: t, score: r.score, why: r.why, content: text });
     used += t;

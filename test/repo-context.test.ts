@@ -159,6 +159,42 @@ describe("pack", () => {
   });
 });
 
+describe("pack fallbacks", () => {
+  function bigRepo() {
+    const dir = mkdtempSync(join(tmpdir(), "rc-"));
+    mkdirSync(join(dir, "src"));
+    const filler = Array.from({ length: 600 }, (_, i) => `export const value${i} = ${i};`).join("\n");
+    writeFileSync(join(dir, "src", "store.ts"), `export class LedgerStore {\n  open(path: string) {}\n}\n${filler}`);
+    writeFileSync(join(dir, "src", "billing.ts"), `export function chargeCard(amount: number) {\n  return amount;\n}\n`);
+    return buildIndex(walk(dir));
+  }
+
+  it("keeps a large, highly ranked file with no matching lines as an outline (regression)", () => {
+    const idx = bigRepo();
+    // The graph ranked store.ts first, but no line in it shares a word with the task.
+    const ranked = [
+      { path: "src/store.ts", score: 2, why: ["imports or is imported by a match"] },
+      { path: "src/billing.ts", score: 1, why: [] },
+    ];
+    const p = pack(idx, "refund a card charge", ranked, { budget: 900 });
+    const store = p.files.find((f) => f.path === "src/store.ts");
+    expect(store?.mode).toBe("outline");
+    expect(store?.content).toContain("LedgerStore");
+    expect(p.used).toBeLessThanOrEqual(900);
+  });
+
+  it("uses a caller's token counter for the budget", () => {
+    const idx = bigRepo();
+    const ranked = rank(idx, "charge card");
+    const words = (t: string) => t.split(/\s+/).filter(Boolean).length; // a stand-in for a model tokenizer
+    const p = pack(idx, "charge card", ranked, { budget: 400, countTokens: words });
+    const counted = p.files.reduce((a, f) => a + f.tokens, 0);
+    expect(p.used).toBeLessThanOrEqual(400);
+    expect(counted).toBeGreaterThan(0);
+    expect(p.files[0]!.path).toBe("src/billing.ts");
+  });
+});
+
 describe("cli", () => {
   it("prints a ranking as JSON", () => {
     const chunks: string[] = [];
