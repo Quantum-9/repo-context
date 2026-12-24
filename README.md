@@ -28,7 +28,9 @@ Run against [ky](https://github.com/sindresorhus/ky), it returns (headings only)
 2. **Exact mentions.** If the task names a symbol the repo defines (`TokenBudget`, `searchParams`) or a file's name, that file gets a boost.
 3. **Import graph.** Imports are resolved to files for TypeScript and JavaScript (ESM and `require`), Python (absolute, relative, `src/` layouts), Rust and Go. A personalized PageRank walk starts from the strongest lexical matches, so files that import or are imported by them rise. A small global PageRank term favours files much of the repo depends on.
 4. **Test files** rank lower unless the task is about tests.
-5. **Packing.** The best files go in whole while they fit in 70% of the budget. A file too large for the room left goes in as an excerpt: windows around the lines that match the task. The rest of the budget holds an outline of the next files: their symbol signatures with line numbers.
+5. **Packing.** The best files go in whole while they fit in 70% of the budget. A file too large for the room left goes in as an excerpt: windows around the lines that match the task. A large file that ranked high through the import graph but has no matching lines goes in as an outline instead of being dropped. The rest of the budget holds an outline of the next files: their symbol signatures with line numbers.
+
+Token counts default to a character-based estimate. Pass `countTokens` to `pack()` to budget with your model's own tokenizer.
 
 Symbol extraction uses per-language patterns, not a parser. That keeps it dependency-free and fast, and it covers the definitions a ranker needs.
 
@@ -55,6 +57,12 @@ What this shows, honestly:
 - 42 hand-labelled tasks is a small set. Treat these numbers as a sanity check, not a benchmark.
 
 Reproduce with `npm run build && npm run eval`, which clones the four repos at their pinned commits. Add `--split test --ablate` to get the held-out table.
+
+## Limits
+
+- The eval measures whether the right files are retrieved, not whether an agent then completes the task. Downstream coding success, latency and cost with a real agent are not measured yet.
+- 42 tasks labelled by one person is small, and there are no confidence intervals. A larger, independently labelled set with more held-out repos and stronger baselines (embeddings, a learned reranker) is the next step.
+- Symbols and imports come from per-language patterns, not a parser. Path aliases (`tsconfig` `paths`, Python namespace packages) and unusual syntax can be missed.
 
 ## Speed
 
@@ -106,7 +114,7 @@ Build the index once and rank as many tasks as you like against it. An agent har
 
 ```bash
 npm ci
-npm test          # 17 Vitest tests against a fixture repo
+npm test          # 19 Vitest tests against a fixture repo
 npm run typecheck
 npm run build
 npm run eval
