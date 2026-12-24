@@ -58,10 +58,44 @@ What this shows, honestly:
 
 Reproduce with `npm run build && npm run eval`, which clones the four repos at their pinned commits. Add `--split test --ablate` to get the held-out table.
 
+## Real bug fixes from public history
+
+The hand-labelled set above is small and written by one person, so there is a
+second, outside check: `scripts/commit-eval.mjs` mines real fix commits from
+four repos the ranker never saw (httpx, requests, koa, axios). A case is a
+commit whose subject says "fix", that changes 1 to 3 non-test source files, and
+whose subject doesn't name any of those files. The subject is the query, the
+changed source files are the gold set, and the repo is indexed at the commit's
+parent, so the fix itself is never visible. The 100 cases are pinned in
+`eval/commits.json`.
+
+| variant | recall@1 | recall@5 | recall@10 | MRR |
+|---|---|---|---|---|
+| plain BM25 | 28.0% | 67.7% | 78.5% | 0.469 |
+| **full ranker** | **45.5%** | **78.7%** | **87.5%** | **0.655** |
+
+Per repo (full ranker, recall@5): httpx 88%, koa 82%, requests 75%, axios 70%.
+
+What this shows, honestly:
+
+- On real fixes written by other people, the ranker finds the changed file in
+  its top five about four times in five, and puts it first almost half the
+  time, against about a quarter for plain BM25.
+- Many misses are commit subjects that carry almost no signal ("Fix doc
+  typo", "Fix remaining typos"), which no retriever could place. Others are
+  real ranking errors, such as axios fixes where a sibling adapter outranks the
+  file that changed.
+- A commit subject is shorter than a real issue, and gold sets from history
+  include every file a fix happened to touch. This still measures retrieval
+  only, not whether an agent then writes a correct fix.
+
+Reproduce with `npm run build && node scripts/commit-eval.mjs score`
+(add `--misses` to list the misses).
+
 ## Limits
 
-- The eval measures whether the right files are retrieved, not whether an agent then completes the task. Downstream coding success, latency and cost with a real agent are not measured yet.
-- 42 tasks labelled by one person is small, and there are no confidence intervals. A larger, independently labelled set with more held-out repos and stronger baselines (embeddings, a learned reranker) is the next step.
+- Both evals measure whether the right files are retrieved, not whether an agent then completes the task. Downstream coding success, latency and cost with a real agent are not measured yet.
+- The hand-labelled set is 42 tasks by one person; the outside check adds 100 real fixes from four unseen repos. Neither has confidence intervals or stronger baselines (embeddings, a learned reranker) yet.
 - Symbols and imports come from per-language patterns, not a parser. Path aliases (`tsconfig` `paths`, Python namespace packages) and unusual syntax can be missed.
 
 ## Speed

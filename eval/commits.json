@@ -1,0 +1,937 @@
+{
+  "note": "Mined from public history by scripts/commit-eval.mjs: fix commits that change 1-3 non-test source files and whose subject names none of them. Query = commit subject; gold = changed source files; the repo is indexed at the parent commit.",
+  "repos": {
+    "httpx": {
+      "url": "https://github.com/encode/httpx"
+    },
+    "requests": {
+      "url": "https://github.com/psf/requests"
+    },
+    "koa": {
+      "url": "https://github.com/koajs/koa"
+    },
+    "axios": {
+      "url": "https://github.com/axios/axios"
+    }
+  },
+  "cases": [
+    {
+      "repo": "httpx",
+      "commit": "89599a9541af14bcf906fc4ed58ccbdf403802ba",
+      "parent": "8ecb86f0d74ffc52d4663214fae9526bee89358d",
+      "query": "Fix `verify=False`, `cert=...` case.",
+      "gold": [
+        "httpx/_config.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+      "parent": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+      "query": "Fix `extensions` type annotation.",
+      "gold": [
+        "httpx/_models.py",
+        "httpx/_types.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+      "parent": "fa6dac8383541669f42086d4f07c71b0f8d6a279",
+      "query": "[fix] Use proxy ssl context consistently",
+      "gold": [
+        "httpx/_transports/default.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "6d852d319acd5d97caf14037dff15ede04b37542",
+      "parent": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+      "query": "Fix client.send() timeout new Request instance",
+      "gold": [
+        "httpx/_client.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "99cba6ac642b12f0331d069ae324402c54c4c600",
+      "parent": "ca51b4532a4495c38c8abf1a393dbd80099deae3",
+      "query": "Fix RFC 2069 mode digest authentication",
+      "gold": [
+        "httpx/_auth.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "3b9060ee1121b48669e0b30045c9344065f4f2ae",
+      "parent": "2318fd822cdb16435ccb5cabcba16c0b7969c1e4",
+      "query": "Fix environment proxies",
+      "gold": [
+        "httpx/_utils.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "1e110964736a95d822144390b99d7ecf17fca527",
+      "parent": "90538a3b4610ba49ce16c997bcfdb9101f9503be",
+      "query": "Fixed `iter_text` adding an empty string",
+      "gold": [
+        "httpx/_decoders.py",
+        "httpx/_models.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "e63b6594f2863b7c8274eb0991ebc6cad63661f7",
+      "parent": "3ba5fe0d7ac70222590e759c31442b1cab263791",
+      "query": "Fix encode host",
+      "gold": [
+        "httpx/_urlparse.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "301b8fb03a81447c5b5ab1ca991202e10826fbda",
+      "parent": "b4f66c2cd78f44a31d8fe8f763860d1fdd160bfb",
+      "query": "Fix URLPattern examples",
+      "gold": [
+        "httpx/_utils.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "ee432c0d3098375df258b6d5844e7569080b2369",
+      "parent": "df5dbc05580a4c3225e70153729e2a306d67a472",
+      "query": "Fix for gen-delims escaping behaviour in path/query/fragment",
+      "gold": [
+        "httpx/_urlparse.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "32e25497a36e6222cc64a758c98275b450dac28d",
+      "parent": "472597fb6b63fc112f2e6ab52bab871a10b08929",
+      "query": "Fix ruff error and script",
+      "gold": [
+        "httpx/_utils.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "9ae170a936df39f42a6ddf8eb2c27026e20bea7e",
+      "parent": "15d09a3bbc20372cd87e48f17f7c9381c8220a0f",
+      "query": "Fix optional percent encoding behaviour.",
+      "gold": [
+        "httpx/_urlparse.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "15d09a3bbc20372cd87e48f17f7c9381c8220a0f",
+      "parent": "7d7c4f15b8784e4a550d974139acfa64193b32c2",
+      "query": "NO_PROXY should support IPv4, IPv6 and localhost",
+      "gold": [
+        "httpx/_utils.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "c1cc6b2462e95b84315c67bd5aefb33df73d06c4",
+      "parent": "4b5a92e88e03443c2619f0905d756b159f9f0222",
+      "query": "Fixes #2666: None is the default value of file for httpx.NetRCAuth",
+      "gold": [
+        "httpx/_auth.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "d5900cd40ec85e47800e21e77bc684b9f65325ed",
+      "parent": "3eee17e69e43f74df2c9bfaa442da2feac81363c",
+      "query": "Fix empty query params",
+      "gold": [
+        "httpx/_urls.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "c82885ac04f7c3439dfdd4d26614913bf09389c9",
+      "parent": "43a1c1c8269cf56a016891aead091acbc3408e81",
+      "query": "Fix cli docs --proxies #2124",
+      "gold": [
+        "httpx/_main.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "2814fd379c4738d402e57f9560194b42adee8ebf",
+      "parent": "2146c75f4eccbcfbb5fe649a4a2cccdaec6ed8ad",
+      "query": "Fix console markup escaping issue",
+      "gold": [
+        "httpx/_main.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "321d4aa5097fe7f24cdfed7191c44de589294780",
+      "parent": "8dc9b6bd59114439128d23a60609bee09daf508c",
+      "query": "Fix Headers.update to correctly handle repeated headers",
+      "gold": [
+        "httpx/_models.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "b7dc0c3df68279ce89f016a69a41b27a2346d54d",
+      "parent": "99ba25c3c569396d148d58d96176b8e458385ae0",
+      "query": "Fix for stream uploads that subclass SyncByteStream/AsyncByteStream",
+      "gold": [
+        "httpx/_content.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "efc841a9e8e709f5cc40257927dd7461dc832330",
+      "parent": "6f5865f8605b2cf15872388c3d9bc3623bbf265e",
+      "query": "Fix typo on _merge_url",
+      "gold": [
+        "httpx/_client.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "4882e980494aa72032bef773eb15462af25dcd9a",
+      "parent": "b4f60694eb6710bf0ba8e4f86595a1d6cc9b01dd",
+      "query": "Fix response.url annotation",
+      "gold": [
+        "httpx/_models.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "c24bbb85a6efd83beb2ed6aab37913e4e0d44418",
+      "parent": "513a6aa067c44a5075b72fb9a99b09a8f37e5403",
+      "query": "Fix conditional imports for pyright",
+      "gold": [
+        "httpx/_compat.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "10b60d47c71e352f06c418f31095f381ea36c6b8",
+      "parent": "06498df528d0f6e0b0fe9c2695b56aedf03de635",
+      "query": "Fix iter_bytes with empty content",
+      "gold": [
+        "httpx/_models.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "317653585cd781c59fc3f5dde20292a47f765a0e",
+      "parent": "35de3dfeb6215070ce6ae1974cbba10318f0e99e",
+      "query": "Fix typo in RemoteProtocolError description",
+      "gold": [
+        "httpx/_exceptions.py"
+      ]
+    },
+    {
+      "repo": "httpx",
+      "commit": "52dd95fb5cb1aa0e1b00bdcfc3f8c1cbbdcf10b5",
+      "parent": "da2a334f2d3de573487883fd92b2dfa569fedde3",
+      "query": "Fix extenstions typo in AsyncHTTPTransport",
+      "gold": [
+        "httpx/_transports/default.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+      "parent": "661970d171d9c3e12e4c789c4768db647d8c4da0",
+      "query": "Fix `_encode_files` detection for `__getattr__`-based file wrappers",
+      "gold": [
+        "src/requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "e511bc72777a94c45d004e010c597925092e1efe",
+      "parent": "5691f596134c2feb121e595c77a0178921fcce61",
+      "query": "Fix mutability issues with headers input types",
+      "gold": [
+        "src/requests/_types.py",
+        "src/requests/models.py",
+        "src/requests/sessions.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "6404f345e562d962abe6700a1c357ec1e7e18232",
+      "parent": "0b401c76b6e80a4eecf3c690085b2553f6e261ca",
+      "query": "Fix `prepare_body` stream detection for `__getattr__`-based file wrappers",
+      "gold": [
+        "src/requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "27e0981962d355b9532256f4dcb3d42f64b04d9c",
+      "parent": "6ec76b4a36fba4a32fb72f5f9ba04e632635e477",
+      "query": "Fix remaining typos",
+      "gold": [
+        "src/requests/adapters.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+      "parent": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+      "query": "Fix malformed value parsing for Content-Type",
+      "gold": [
+        "src/requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+      "parent": "4443b1a847b190010c2972a658924b98b5db6360",
+      "query": "Fix cosmetic header validity parsing regex",
+      "gold": [
+        "src/requests/_internal_utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+      "parent": "1b40fdd004bfc8ba5301bcf8a6908264e9b6b877",
+      "query": "Fix empty netrc entry usage",
+      "gold": [
+        "src/requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "3f07f990ac74f1e1691ba17ef8c14007f05846ab",
+      "parent": "e57b5bf05c4e39281b5547b1bd05a5074dc96df3",
+      "query": "Fix typo in documentation for verify",
+      "gold": [
+        "src/requests/adapters.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "1604e20fc87ce212cf3a02474a6d7509b640cbbb",
+      "parent": "eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8",
+      "query": "Fix the proxy_bypass_registry function all returning true in some cases.",
+      "gold": [
+        "src/requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+      "parent": "96b22fa18c00831656ee4b286bf1c9062459b00a",
+      "query": "Fix #6628 - JSONDecodeError are not deserializable",
+      "gold": [
+        "src/requests/exceptions.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "15849947ec4b8b7c3c136a47e950499edfd36921",
+      "parent": "c6de5a14e55588d2d3ff5726eaf92824ab1be4dc",
+      "query": "fix docstring typo: a -> as",
+      "gold": [
+        "src/requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "c32b046243dcbf0dceb952da1317261109ac45c4",
+      "parent": "839a8edec37c81a18ac8332cfbd44f44e1ae6206",
+      "query": "Fix missing space in error message",
+      "gold": [
+        "src/requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "22db55a8896b69e53d0a3cc2764c27b832c81478",
+      "parent": "6e5b15d542a4e85945fd72066bb6cecbc3a82191",
+      "query": "Fix doc typo",
+      "gold": [
+        "requests/api.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "6e5b15d542a4e85945fd72066bb6cecbc3a82191",
+      "parent": "147c8511ddbfa5e8f71bbf5c18ede0c4ceb3bba4",
+      "query": "Fix linting issues",
+      "gold": [
+        "requests/sessions.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "bda7f0171f8bba17989d3a2c28dfa9a9261b1b65",
+      "parent": "4d394574f5555a8ddcc38f707e0c9f57f55d9a3b",
+      "query": "Fixed warnings message to suggest using secure protocol.",
+      "gold": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "2d5517682b3b38547634d153cea43d48fbc8cdb5",
+      "parent": "8bce583b9547c7b82d44c8e97f37cf9a16cbe758",
+      "query": "Fix inconsistent exception for JSONDecode error",
+      "gold": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "79c4a017fe341fb989d3a7876cf4e44b87601b58",
+      "parent": "5e749546a26ce62e53d0a14ae1455f8b066fe19f",
+      "query": "Fix environment CA Bundle resolution",
+      "gold": [
+        "requests/sessions.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+      "parent": "0192aac24123735b3eaf9b08df46429bb770c283",
+      "query": "Fix auth parsing for proxies",
+      "gold": [
+        "requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "4246792b818ce804fb1bb98877c8ec7e8f71b2ca",
+      "parent": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+      "query": "Fix erroneous use of 'schema' instead of 'scheme'",
+      "gold": [
+        "requests/exceptions.py",
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "fc106ab586b9bfeca37c54780387b24b5d2b13b4",
+      "parent": "1e5fad7433772b648fcbc921e2a79de5c4c6be8b",
+      "query": "fix minor typos",
+      "gold": [
+        "requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "d8829f9f242149174e50f45e021ffb81fbbced70",
+      "parent": "b227e3cb82c8d42ea27790d615ecafe12528d3bc",
+      "query": "Fix extract_zipped_paths infinite loop when provided invalid unc path",
+      "gold": [
+        "requests/utils.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "9ed5db8ed28e816b597dafd328b342ec95466afa",
+      "parent": "427e8eb1e7559ac4739c04069310be18ddbb734f",
+      "query": "fix raise_for_status docstring",
+      "gold": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "fd13816d015c4c90ee65297fa996caea6a094ed1",
+      "parent": "24bcb9eab60d2db5e71979ea391b3e5675daff1f",
+      "query": "Revert \"Fix for response with UTF-8 BOM #4976\"",
+      "gold": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "b15056d1d3c4ca3546c88b9fe390f0721b198c2e",
+      "parent": "80011a7917afe2cd6a5fa8359e7ea90203880b3c",
+      "query": "Revert \"#4965 fix: Accessing response.content twice removes forgets read error.\"",
+      "gold": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "repo": "requests",
+      "commit": "39b3dcf7d937570f8a5ecda57ac0aae7eeea3aba",
+      "parent": "3d968ff34dd9945f2a86396001408ba69c1ab3fd",
+      "query": "Fix formatting of status code example",
+      "gold": [
+        "requests/status_codes.py"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "bdd436936346b3e078bbb1dd250896a57559fd43",
+      "parent": "2af12f2d0500703f49e6049e95906f745a0205ca",
+      "query": "report errors from stream bodies that respond() does not pipe",
+      "gold": [
+        "lib/application.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "f4115954fdf4214d21ed71a651536677a5505e41",
+      "parent": "15243a9d030b581c63c056b582a731bb7d2c486c",
+      "query": "remove the delimiter when clearing an empty query",
+      "gold": [
+        "lib/request.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "15243a9d030b581c63c056b582a731bb7d2c486c",
+      "parent": "b719cadc628419135255d87023f897b7a076a422",
+      "query": "clear falsy bodies for 204, 205 and 304 statuses",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "d5ec9f8896d1a0510832f387c1c66297339630ee",
+      "parent": "ce96ec4e46ae47ea0fde3b05f78db4706a0da623",
+      "query": "set Content-Length for JSON null bodies",
+      "gold": [
+        "lib/application.js",
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "8174da4d4fcefae3971b2bfbf30f74b6218ecf35",
+      "parent": "b597448e7108c2f3b14ceae4ee3ea87d03149438",
+      "query": "defer web stream cancellation on HTTP/2 HEAD requests",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "f01ca56999f09c0a1e1dd2b9be089f39a54a8e33",
+      "parent": "0fdc58f62c9d060d62bcc965741811ca018cf12a",
+      "query": "skip native status message writes on HTTP/2",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "2d5f71722bb266bc31cdc287c78ea455c6227381",
+      "parent": "382d7f93584bc1aab51dbbd7211544e182dfa6fa",
+      "query": "compare normalized URL hosts in ctx.back()",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "382d7f93584bc1aab51dbbd7211544e182dfa6fa",
+      "parent": "cac592cce0becb9ac6566897cbb63122c951773d",
+      "query": "avoid reading the native status message on HTTP/2",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "cac592cce0becb9ac6566897cbb63122c951773d",
+      "parent": "b217a69d45c96f976e23f734e7fc0927f37a4150",
+      "query": "keep BigInt values when assigning ctx.query",
+      "gold": [
+        "lib/search-params.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "329d69c93f2506a4d6aa72c48ecbc9d9988e2aa8",
+      "parent": "45895a40ad2672b549450723d597ef26b68e0193",
+      "query": "clean up JSON streams replaced by null",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "b71b1c7aaf76906b1fec65f8cc98f6886d9b942f",
+      "parent": "e586b1a408b9b994cd7eb0eb662ff805bb91882e",
+      "query": "handle nullish middleware rejections",
+      "gold": [
+        "lib/application.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "93f81e7eda189f76e72ef2400ffd6f1cbf149400",
+      "parent": "7c6bfe7744bbeaf021c2e17c0556f26c36a7d690",
+      "query": "handle non-JSON-serializable thrown values",
+      "gold": [
+        "lib/context.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "7c6bfe7744bbeaf021c2e17c0556f26c36a7d690",
+      "parent": "b21f195469cc3ca801a650fbd9aa2b8c949262d2",
+      "query": "preserve a zero subdomainOffset option",
+      "gold": [
+        "lib/application.js",
+        "lib/request.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "f2ec5f1607cda5dc87d0df6c435b386180b1b45e",
+      "parent": "927e9eba38d3c04e8f3aa84a23f1e0e8e0b23ac3",
+      "query": "preserve HttpError subclass instance checks",
+      "gold": [
+        "lib/application.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "b786e7b456782c2cff1d6549cd4c8dba3feeb262",
+      "parent": "1e31d6550a616e8c4abc91bd36dc1506f4e8e92e",
+      "query": "keep prototype-based HttpError instanceof checks",
+      "gold": [
+        "lib/application.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "1e31d6550a616e8c4abc91bd36dc1506f4e8e92e",
+      "parent": "a82feec38a7c28e14f4db7525b8f500801214a76",
+      "query": "prevent prototype mutation when parsing query parameters",
+      "gold": [
+        "lib/request.js",
+        "lib/search-params.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "a82feec38a7c28e14f4db7525b8f500801214a76",
+      "parent": "2fecd029c6ce6b79d65158d28a76538f7f6b0378",
+      "query": "preserve booleans when assigning query parameters",
+      "gold": [
+        "lib/search-params.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "824c1cf8de9a91a2941973b25dc8a3d3029b9e4f",
+      "parent": "c3c14b6979d313b567afa78f591b1dfe47a85eb0",
+      "query": "keep the Blob content type instead of forcing octet-stream",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "863c2118f0fcc802678bb12b9dd1ec80a9be4001",
+      "parent": "1c642f4e4f5f29bb491ac750ce97c4eb3ea6f6fa",
+      "query": "only original value destroy if the new value is not a stream",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "27df3b6e0055c5d9ca9b40cad084f2a7f6e54d9c",
+      "parent": "49a32077f671125901f50788f1e023dcec75aec4",
+      "query": "adds steam clean up",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "49a32077f671125901f50788f1e023dcec75aec4",
+      "parent": "ffd497a1903ff4df54f14b3d1763813d5c7d10fc",
+      "query": "feat: fixes mem leak relating to issue-1834",
+      "gold": [
+        "lib/application.js",
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "769fd75cc6b30d72493b370b5a3ae2332ca03c5b",
+      "parent": "433b20c9e5954113e8d7a23a25e9d5bb750c3034",
+      "query": "normalize referer before redirect",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "28e8fed28ef4b5c27bf121e59edd3e1b6600f30a",
+      "parent": "cdc58020523c1ec1994219fc157c7d1bf7cc5276",
+      "query": "remove unused depd",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "ff25eb4a7f2392df46481fe86355161067687312",
+      "parent": "d5081a15207cd58ed9251c0d0055095a34d3a1ce",
+      "query": "don't render redirect values in anchor ref",
+      "gold": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "repo": "koa",
+      "commit": "153380b81750556e4bdd862663d4dc7f05a2c027",
+      "parent": "14aef5f1169807c647665e6f06c098351255fe1b",
+      "query": "docs: fix asyncLocalStorage comment",
+      "gold": [
+        "lib/application.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "c044b62edc4eca49a19928a12cd480d706054e9f",
+      "parent": "18688132587885a6e376057b1cf7daaffdeae9d0",
+      "query": "share one socket error listener across axios copies",
+      "gold": [
+        "lib/adapters/http.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "2b8e022e4d8f3148ce9faa9641f270f4a1e83886",
+      "parent": "ff6f62894640782779f6aeefdc752f02acbed3b4",
+      "query": "ignore a non-function replacer in toJSONObject",
+      "gold": [
+        "lib/utils.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "ff6f62894640782779f6aeefdc752f02acbed3b4",
+      "parent": "3384a7c37c24e1a2d3d1f4a0a173fbec33680482",
+      "query": "release pooled socket ownership when the agent frees the socket",
+      "gold": [
+        "lib/adapters/http.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "3384a7c37c24e1a2d3d1f4a0a173fbec33680482",
+      "parent": "f3f9912245b457ed6506c3a94a16c2d83f5551f0",
+      "query": "stop leaving a socket destroy listener on keep-alive sockets",
+      "gold": [
+        "lib/adapters/http.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "bdfde410238688ceab0fce7ab81aa64bb26dea77",
+      "parent": "a2405dcd255c06372d94345754db4234dbf581d1",
+      "query": "do not set a default User-Agent header in browsers",
+      "gold": [
+        "lib/adapters/fetch.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "26fd9fd43a0c8690341a4254abcd60649c27e9c2",
+      "parent": "f3d3e243a08deb5aa1f9c1e8d66ad6db537a8be9",
+      "query": "send native FormData as multipart/form-data in Node.js",
+      "gold": [
+        "lib/adapters/fetch.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "2df7452a703afd1a8e006e95966948391ebe0259",
+      "parent": "8ae790114beaeb936e374cee4efd6f9f1c3b5cb4",
+      "query": "send a Blob or File body's type as Content-Type in the fetch and XHR adapters",
+      "gold": [
+        "lib/core/dispatchRequest.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "619788552f66c47798a5ce6c9e9fb6fae0126304",
+      "parent": "b91e6e4d7700a31f8c0c95afffee2f307cf4a2cc",
+      "query": "report timeout while the response body is downloading",
+      "gold": [
+        "lib/adapters/http.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "c0d4c900515a55bd1e258eee16adb25c404d56ed",
+      "parent": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+      "query": "reject negative timeouts instead of crashing the process",
+      "gold": [
+        "lib/adapters/http.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+      "parent": "530adb0aa507a927a8c7efc1e129c9561e546bf5",
+      "query": "cancel ReadableStream body after response stream capability probe",
+      "gold": [
+        "lib/adapters/fetch.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "530adb0aa507a927a8c7efc1e129c9561e546bf5",
+      "parent": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+      "query": "reject nullish url in getUri like dispatched requests",
+      "gold": [
+        "lib/core/Axios.js",
+        "lib/core/dispatchRequest.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+      "parent": "83426bc8bc03be4cab5396d554d52c4863bd8eff",
+      "query": "close source streams after size-limit errors",
+      "gold": [
+        "lib/helpers/trackStream.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+      "parent": "b628e2fcc3d26408bf9148f04dfd57391c1ffd52",
+      "query": "reject nullish url for dispatched requests",
+      "gold": [
+        "lib/adapters/adapters.js",
+        "lib/adapters/fetch.js",
+        "lib/core/dispatchRequest.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "b628e2fcc3d26408bf9148f04dfd57391c1ffd52",
+      "parent": "335e2f8464f58a3ab485486b8d6964fea3e3f30a",
+      "query": "register the Content-Encoding shortcuts and declare the Accept-Encoding ones",
+      "gold": [
+        "lib/core/AxiosHeaders.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "4417c7e2e485375905f028ed642b8cad86a39d38",
+      "parent": "9d11464a75ee5c644c0308d742f58755c0482594",
+      "query": "measure response duration with performance.now()",
+      "gold": [
+        "lib/core/dispatchRequest.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "8d415e6af9cd50a8ae27331a53b4aaf9f7e24612",
+      "parent": "b16dd7787807f7f15e5fb1a3e39b7d190c312b2e",
+      "query": "bind matcher callbacks to the headers instance",
+      "gold": [
+        "lib/core/AxiosHeaders.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "b16dd7787807f7f15e5fb1a3e39b7d190c312b2e",
+      "parent": "790b2ca8b6d8486dde3ce54cda20990ba91b0831",
+      "query": "remove progress event listeners on request completion",
+      "gold": [
+        "lib/adapters/xhr.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "43968f294eaf79dabf0fcc2c05fd9add6a4faf12",
+      "parent": "2a9489df3eb07e7d2cba2046efd30df8a6d0b954",
+      "query": "stop reusing sessions after GOAWAY",
+      "gold": [
+        "lib/helpers/Http2Sessions.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "b0842e8d40362b1d31decb6c1728b15fff6d3a5f",
+      "parent": "f796eb0ab6ee492ea9801a1ed317caf7ed9759d0",
+      "query": "avoid main-thread jank from cookie reads",
+      "gold": [
+        "lib/adapters/xhr.js",
+        "lib/helpers/cookies.js",
+        "lib/helpers/resolveConfig.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "cf744d227a103067d09d5d07aed5a1f2f243791d",
+      "parent": "f694ecd6ac49bb1917e086b5e532e1627c62d43a",
+      "query": "keep literal request headers named after a method",
+      "gold": [
+        "lib/core/Axios.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "fe2fbf8c9322ad6d83ca820771e85e2cad0f23c6",
+      "parent": "a07c81a53c18684f72c5a47a5fc970c11797314f",
+      "query": "inline the wrapped error stack for cause-unaware tooling",
+      "gold": [
+        "lib/core/Axios.js",
+        "lib/core/AxiosError.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "a07c81a53c18684f72c5a47a5fc970c11797314f",
+      "parent": "1a94bdbdf0518f3adbeada510b747aff80847ed7",
+      "query": "restore numeric-string interceptor IDs",
+      "gold": [
+        "lib/core/InterceptorManager.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "2b169bbb0cf67e6539e4cec222ced5ac8a923e00",
+      "parent": "28e9b84ac59c034260c1927f4a0b7c022b6b0071",
+      "query": "decode percent-encoded Base64 data URLs",
+      "gold": [
+        "lib/helpers/estimateDataURLDecodedBytes.js",
+        "lib/helpers/fromDataURI.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "28e9b84ac59c034260c1927f4a0b7c022b6b0071",
+      "parent": "6576f5753e26444d8d04b0a7c0b4d9d0a83bdaa0",
+      "query": "normalize parsed protocols to lowercase",
+      "gold": [
+        "lib/helpers/estimateDataURLDecodedBytes.js",
+        "lib/helpers/parseProtocol.js"
+      ]
+    },
+    {
+      "repo": "axios",
+      "commit": "6576f5753e26444d8d04b0a7c0b4d9d0a83bdaa0",
+      "parent": "057930bdb839201f2f99885c1626159f16890430",
+      "query": "accept case-insensitive base64 tokens",
+      "gold": [
+        "lib/helpers/estimateDataURLDecodedBytes.js",
+        "lib/helpers/fromDataURI.js"
+      ]
+    }
+  ]
+}

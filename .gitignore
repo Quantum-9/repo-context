@@ -3,3 +3,4 @@ dist/
 eval/repos/
 coverage/
 *.tsbuildinfo
+eval/history/
