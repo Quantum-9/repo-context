@@ -36,7 +36,7 @@ Symbol extraction uses per-language patterns, not a parser. That keeps it depend
 
 ## Does it find the right files?
 
-`eval/cases.json` holds 42 tasks written like issue titles across four open-source repos, each pinned to a commit. Every task is labelled with the source files a developer would change. The labels were written from the source before the ranker existed. Weights were set by hand on **click** and **ky**, and **starlette** and **express** were held out and only scored.
+`eval/cases.json` holds 42 tasks written like issue titles across four open-source repos, each pinned to a commit. Every task is labelled by hand with the source files a developer would change. Weights were set by hand on **click** and **ky** only; **starlette** and **express** were held out and only scored. Because one person wrote both the tasks and the ranker, treat this set as a sanity check; the real-fix eval below is the outside check.
 
 Held-out repos (starlette, express; 22 tasks):
 
